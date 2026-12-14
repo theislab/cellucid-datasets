@@ -1,0 +1,76 @@
+{
+  "schema": 2,
+  "default": "suo",
+  "datasets": [
+    {
+      "id": "suo",
+      "name": "Developing human immune system (Suo)",
+      "path": "suo.zarr/",
+      "version": "590b23a80bc4418bd7004dd71347dc21985ef9a34cd5c8eb09251c09b2bb6935",
+      "session": {
+        "path": "suo.cellucid-session",
+        "bytes": 6475,
+        "sha256": "dec8dc7f847acf94f6610211947ae0c1d5040fcdf11ad449055636b87616ce80"
+      }
+    },
+    {
+      "id": "garcia",
+      "name": "Developing human gonad (Garcia)",
+      "path": "garcia.zarr/",
+      "version": "4a67121536a9cb7585896df00e49e38554e5f46886a82490cf2e7fba54e30ad8",
+      "session": {
+        "path": "garcia.cellucid-session",
+        "bytes": 6497,
+        "sha256": "8dea2c5b2be20380eda22a01c7baa52ee392756ef54a662bd718a04b0d4abed8"
+      }
+    },
+    {
+      "id": "he",
+      "name": "Developing human lung (He)",
+      "path": "he.zarr/",
+      "version": "a5225e0545beff31547cdd29aca3e2687675fe7060228c5e11a8cd1eed2b39fd",
+      "session": {
+        "path": "he.cellucid-session",
+        "bytes": 6482,
+        "sha256": "2b93bda4230612c79bd130e0a1ebe8106d6137f061016a2ed82dbaf878ce5378"
+      }
+    },
+    {
+      "id": "kanemaru",
+      "name": "Developing human heart (Kanemaru)",
+      "path": "kanemaru.zarr/",
+      "version": "fc7806d51ecfbe127e8e53f0b36efff72e89791f68149b0af2ed7b9fcfeed239",
+      "session": {
+        "path": "kanemaru.cellucid-session",
+        "bytes": 6518,
+        "sha256": "64f810fb12d72efd442c86c1a61a73c5ff998618abcad29a85870a37c9125380"
+      }
+    },
+    {
+      "id": "pancreas",
+      "name": "Pancreatic endocrinogenesis (scVelo)",
+      "path": "pancreas.zarr/",
+      "version": "db0e09c368af41e57f66b8ee6a9489d6f77b227aea2e54e839a0e320ea5867b0",
+      "session": {
+        "path": "pancreas.cellucid-session",
+        "bytes": 6727,
+        "sha256": "1825f28941d4951da2e90c0708028b386d346f7f0699f977794044d047b237a9"
+      }
+    },
+    {
+      "id": "pbmc10k",
+      "name": "10k PBMCs, healthy donor (10x Genomics)",
+      "path": "pbmc10k_v3_filtered_feature_bc_matrix.h5",
+      "citation": {
+        "text": "10k PBMCs from a Healthy Donor (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.0.0. 10x Genomics. 2018.",
+        "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+      },
+      "license": "CC-BY-4.0",
+      "session": {
+        "path": "pbmc10k.cellucid-session",
+        "bytes": 6043,
+        "sha256": "2774297107ad1ab36bd9641521bdfbd98c8bde30dcc23dd3543f52f213ac01f7"
+      }
+    }
+  ]
+}
