@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "hgnc": {
+    "date": "2025-12-02",
+    "file": "hgnc_complete_set_2025-12-02.txt",
+    "url": "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/hgnc_complete_set_2025-12-02.txt",
+    "size_bytes": 16548431,
+    "sha256": "af9d174f96bdf743182fbed69d840f68d46f80ccda487859dbcf09e90f3e53bc",
+    "description": "HGNC's complete set of approved human gene symbols, monthly release of 2025-12-02: 44,689 approved symbols, each with the Ensembl gene it names. It names each gene by the symbol approved for it today."
+  },
+  "ensembl": {
+    "release": 109,
+    "file": "Homo_sapiens.GRCh38.109.chr_patch_hapl_scaff.gtf.gz",
+    "url": "https://ftp.ensembl.org/pub/release-109/gtf/homo_sapiens/Homo_sapiens.GRCh38.109.chr_patch_hapl_scaff.gtf.gz",
+    "size_bytes": 58454526,
+    "sha256": "a53c93d9f1f74f8b72b8b8fde555b9db90b02f0d96ad5839a5b2f311066fa9bf",
+    "description": "Ensembl release 109's human gene annotation (GRCh38.p13, gene build of 2022-11) with the alternative haplotypes and patches: the release whose accession versions the four atlases' gene identifiers carry. It names the genes HGNC names under another accession today, and the MHC genes the atlases hold at alternative-haplotype accessions."
+  },
+  "redistribution": "Neither file is copied into this repository: scripts/gene_symbols.py fetch places both in the atlases' source directory, and every build verifies their bytes before reading them."
+}

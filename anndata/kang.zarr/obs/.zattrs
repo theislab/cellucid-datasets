@@ -1,0 +1,14 @@
+{
+  "encoding-type": "dataframe",
+  "encoding-version": "0.2.0",
+  "_index": "_index",
+  "column-order": [
+    "cell_type",
+    "condition",
+    "patient",
+    "cluster",
+    "total_counts",
+    "n_genes",
+    "cellucid_original_position"
+  ]
+}

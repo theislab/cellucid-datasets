@@ -1,0 +1,21 @@
+{
+  "encoding-type": "dataframe",
+  "encoding-version": "0.2.0",
+  "_index": "_index",
+  "column-order": [
+    "patient",
+    "tissue",
+    "sample",
+    "cluster",
+    "clone",
+    "clone_size",
+    "chains",
+    "TRA_cdr3",
+    "TRA_v",
+    "TRB_cdr3",
+    "TRB_v",
+    "total_counts",
+    "n_genes",
+    "cellucid_original_position"
+  ]
+}

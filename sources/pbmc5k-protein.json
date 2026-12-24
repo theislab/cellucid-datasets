@@ -1,0 +1,40 @@
+{
+  "schema_version": 4,
+  "dataset_id": "pbmc5k-protein",
+  "builder": "scripts/fetch_source_file.py",
+  "source": {
+    "file": "5k_pbmc_protein_v3_filtered_feature_bc_matrix.h5",
+    "url": "https://cf.10xgenomics.com/samples/cell-exp/3.1.0/5k_pbmc_protein_v3/5k_pbmc_protein_v3_filtered_feature_bc_matrix.h5",
+    "size_bytes": 17113138,
+    "sha256": "3b290ad9605b96974c9c16e5ae3427e5e5c496a66e55223df135b388b6d61417",
+    "description": "The filtered feature-barcode matrix of 10x Genomics' public dataset \"5k Peripheral Blood Mononuclear Cells (PBMCs) from a Healthy Donor with Cell Surface Proteins (v3 chemistry)\", written by Cell Ranger 3.1.0: the raw counts of every cell Cell Ranger called, of 33,538 genes and of 32 TotalSeq-B antibodies (29 of surface proteins, 3 isotype controls), with no embedding, no clustering and no cell metadata.",
+    "redistribution": "Redistributable under CC BY 4.0 with its attribution. The file is published byte for byte as 10x Genomics serves it, at published_file.path.",
+    "upstream_url": "https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-v-3-chemistry-3-1-standard-3-1-0"
+  },
+  "citation": {
+    "text": "5k Peripheral Blood Mononuclear Cells (PBMCs) from a Healthy Donor with Cell Surface Proteins (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.1.0. 10x Genomics. 2019.",
+    "url": "https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-v-3-chemistry-3-1-standard-3-1-0"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "10x Genomics, licensed under CC BY 4.0. Unmodified."
+  },
+  "input_contract": {
+    "format": "tenx-h5",
+    "cell_ranger_version": "3.1.0",
+    "chemistry": "Single Cell 3' v3",
+    "genome": "GRCh38",
+    "n_cells": 5247,
+    "n_genes": 33538,
+    "nnz": 9405995,
+    "feature_types": {
+      "Gene Expression": 33538,
+      "Antibody Capture": 32
+    }
+  },
+  "published_file": {
+    "path": "anndata/pbmc5k_protein_v3_filtered_feature_bc_matrix.h5",
+    "name": "5k PBMCs with surface proteins (10x Genomics)"
+  }
+}

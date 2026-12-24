@@ -1,0 +1,164 @@
+{
+  "schema_version": 4,
+  "dataset_id": "kang",
+  "builder": "scripts/build_study.py",
+  "source": {
+    "files": [
+      {
+        "file": "GSE96583_RAW.tar",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_RAW.tar",
+        "size_bytes": 76195840,
+        "sha256": "e5d41a3248a813f99d68fd5c9eb9773de7f46a83680a67f4a02d683b8955fe80",
+        "description": "The series' archive of matrices, of which GSM2560248 (2.1.mtx, the control run) and GSM2560249 (2.2.mtx, the stimulated run) and their barcodes are read."
+      },
+      {
+        "file": "GSE96583_batch2.genes.tsv.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_batch2.genes.tsv.gz",
+        "size_bytes": 277054,
+        "sha256": "93aa4e9b530ef9d6411ca129b416324c5cc1cc5a01a1fa6ed4f4a845480ed3ca",
+        "description": "The genes of both matrices: Ensembl accession and symbol."
+      },
+      {
+        "file": "GSE96583_batch2.total.tsne.df.tsv.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_batch2.total.tsne.df.tsv.gz",
+        "size_bytes": 756342,
+        "sha256": "1d57e72e92ca8695250e88cc0f1c3fa8c0be1175d974f8b427c58f1274dc6c09",
+        "description": "The authors' table of the cells: t-SNE, patient, condition, cluster, cell type, and singlet or doublet."
+      }
+    ],
+    "description": "The second batch of GEO series GSE96583: blood cells of eight lupus patients, pooled, half of the pool kept as control and half stimulated with interferon beta for six hours, one droplet run each.",
+    "redistribution": "NCBI places no restriction on the use or distribution of GEO data, and notes that its submitters may hold rights in it; the submission states none.",
+    "upstream_accession": "GSE96583",
+    "upstream_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583"
+  },
+  "citation": {
+    "text": "Kang HM, Subramaniam M, Targ S, et al. Multiplexed droplet single-cell RNA-sequencing using natural genetic variation. Nature Biotechnology. 2018;36(1):89–94. doi:10.1038/nbt.4042.",
+    "url": "https://doi.org/10.1038/nbt.4042"
+  },
+  "ownership": {
+    "source_owned": [
+      "raw integer counts X of the cells the authors call singlets and give a cell type",
+      "obs['cell_type'], obs['patient'] and obs['cluster'], the authors' labels",
+      "the authors' t-SNE obsm['X_tsne']"
+    ],
+    "derived": [
+      "obs['condition'], the source's ctrl and stim spelled control and IFN-beta",
+      "the cells' names: barcode and condition, since the two runs share barcodes",
+      "each cell's total_counts and n_genes over every gene of the source",
+      "the genes counted in at least one of the cells",
+      "gene names from the two releases sources/gene-symbols.json records (HGNC's approved symbols, then Ensembl release 109's names), the var index; a gene with no symbol under its accession, and the source's accession is kept as var['ensembl_gene_id']"
+    ]
+  },
+  "input_contract": {
+    "format": "geo-mtx",
+    "n_cells": 24673,
+    "n_genes": 35635,
+    "nnz": 14188209,
+    "X_canonical_csr_sha256": "f839572d8a02ff6a61820fc7d55f96a565e2ced9ee58dd7cfa4a0c40f0efbd4a",
+    "genes_json_sha256": "dd2e484d8da086d0b1341997e8149d257e3ee63c4d7afb17c1b9d7534c049910",
+    "obs_names_json_sha256": "083b682d71b18ebdef0a140bf3046cf26c6d8586674d3ac602960f5201460727"
+  },
+  "obs_contract": {
+    "published_fields": [
+      "cell_type",
+      "condition",
+      "patient",
+      "cluster",
+      "total_counts",
+      "n_genes"
+    ],
+    "published_digests": {
+      "cell_type": {
+        "categories_json_sha256": "2da2dc2b2d57dfea8a362ec717318b94b5c0fd6e303eb67c1d441ae266fac8c9",
+        "codes_i32_sha256": "b6624d17dc0c3efffef5464f716ff5e00c22f078944b6eafb55581999875bba9"
+      },
+      "condition": {
+        "categories_json_sha256": "8536d6b77d822eec63da63cb61a792f516d99fbfaf830b5710ecea545dc89e0e",
+        "codes_i32_sha256": "c79eed201943116b60e2058af4af0558e6f645f45ae26a9bc04725edc2851c5a"
+      },
+      "patient": {
+        "categories_json_sha256": "69413b95f07f8711b6320e48bc8f8a8395170a9b01371924044bb3f93dfa9163",
+        "codes_i32_sha256": "a121d0f3d097d24b77adb33915f81b5054f064222d9d44b09d6b83bb4939e2fa"
+      },
+      "cluster": {
+        "categories_json_sha256": "5a2033ec3baa18a0571364c9afe1afad33050b82bd27c7828af8701aa362e596",
+        "codes_i32_sha256": "584a05df5447482a4a644f5839f5edd58df5b6a5cab76221d16e9be32ba743e9"
+      },
+      "total_counts": {
+        "f64_sha256": "e38f4a342c21e8aa83c938ecf2b23d93694fb4263667aecd94b1379f548ad544"
+      },
+      "n_genes": {
+        "f64_sha256": "876db61070b46f9dc83b1d04a89e9fdfe639bba323facf8853ac3b865462ff1f"
+      }
+    }
+  },
+  "analysis_contract": {
+    "counted_genes": {
+      "published": 18464
+    },
+    "gene_naming": {
+      "census": {
+        "passed_through": 0,
+        "named_by_hgnc": 16195,
+        "named_by_ensembl": 38,
+        "unnamed": 1568,
+        "absent_from_both": 653,
+        "shared_symbol": 10,
+        "published": 18464
+      },
+      "published_names_json_sha256": "86c317b2698995de697c7fb26198bdd86acd714e99556befb34c454a454ec8e9"
+    }
+  },
+  "gene_naming": {
+    "releases": "sources/gene-symbols.json",
+    "accession_name_column": "ensembl_gene_id"
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/kang.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "kang",
+      "name": "Blood with and without interferon (Kang)",
+      "description": "Blood cells of eight lupus patients, each in two conditions: as control, and after six hours with interferon beta. The 24,673 single cells to which the authors gave a cell type, with their raw counts, patients and t-SNE.",
+      "citation": {
+        "text": "Kang HM, Subramaniam M, Targ S, et al. Multiplexed droplet single-cell RNA-sequencing using natural genetic variation. Nature Biotechnology. 2018;36(1):89–94. doi:10.1038/nbt.4042.",
+        "url": "https://doi.org/10.1038/nbt.4042"
+      },
+      "source": {
+        "name": "GSE96583",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583"
+      },
+      "defaults": {
+        "embedding2d": "X_tsne",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "field": "total_counts",
+        "over": "all genes"
+      }
+    },
+    "obsm": {
+      "X_tsne": {
+        "origin": "source"
+      }
+    },
+    "recorded": {
+      "expression": {
+        "shape": [
+          24673,
+          18464
+        ],
+        "nnz": 14188209,
+        "canonical_csr_sha256": "ec0a092ba055cedeacfae29137222133c7781fe2743a2aee6fa0e140e91a9a95"
+      },
+      "outlier_quantiles": {},
+      "store": {
+        "file_count": 612,
+        "total_bytes": 18705156,
+        "sha256": "a44ce64eb95df46d9bdeaf069303722c09f72cf30c56983934a384b40b4615b6"
+      }
+    }
+  }
+}

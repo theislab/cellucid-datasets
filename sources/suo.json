@@ -1,0 +1,513 @@
+{
+  "schema_version": 4,
+  "dataset_id": "suo",
+  "builder": "scripts/build_atlas.py",
+  "source": {
+    "file": "suo.h5ad",
+    "size_bytes": 2356891458,
+    "sha256": "71da5c1cc915d6843abe90b8bf59248b8e5a30e3d7f10392f7ff3096cb800f7f",
+    "description": "suo.h5ad, the suo_developmental_complete.h5ad output of the scVI/scANVI integration pipeline: a derivative of ArrayExpress study E-MTAB-11343, not an archive download.",
+    "redistribution": "Not redistributable. The file is never copied into this repository; the builder reads it from --source-dir and refuses any other bytes.",
+    "upstream_accession": "E-MTAB-11343",
+    "upstream_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11343"
+  },
+  "citation": {
+    "text": "Suo C, Dann E, Goh I, et al. Mapping the developing human immune system across organs. Science. 2022;376(6597):eabo0510. doi:10.1126/science.abo0510.",
+    "url": "https://doi.org/10.1126/science.abo0510"
+  },
+  "ownership": {
+    "source_owned": [
+      "the ordered cell identifiers, every obs column and its category order, from the integration output",
+      "the scANVI latent representation obsm['scanvi'], from the integration output",
+      "the unintegrated PCA obsm['X_pca'], published as its first two components, from the integration output",
+      "raw integer counts X: the CELLxGENE release's raw.X, for every published gene",
+      "the release's Ensembl gene ids (raw.var index), gene names (raw.var['feature_name']) and the cells' donors (obs['donor_id'])"
+    ],
+    "derived": [
+      "the published cell subset obs['LVL0'] == 'Haematopoeitic_lineage', applied before anything else, and of it the 560,646 cells the release holds (1,301 it does not are left out)",
+      "the dropped scVI bookkeeping columns _scvi_batch and _scvi_labels",
+      "age as a continuous field, converted from its categorical numeric strings",
+      "categories the subset emptied, pruned",
+      "whitespace-padded organ labels, trimmed without moving any cell",
+      "each cell's total_counts over every gene of the release (31,867), before the published genes are selected",
+      "one 15-nearest-neighbor graph on obsm['scanvi'], which is also the published connectivity",
+      "the 1D, 2D and 3D UMAPs of that one graph",
+      "the published genes: the release's 1,800 most variable genes (analytic Pearson residuals, one batch per donor; scripts/gene_selection.py)",
+      "gene names from the two releases sources/gene-symbols.json records (HGNC's approved symbols, then Ensembl release 109's names), the var index; a gene with no symbol is published under its accession, and the release's accession is kept as var['ensembl_gene_id']"
+    ]
+  },
+  "selection": {
+    "field": "LVL0",
+    "value": "Haematopoeitic_lineage",
+    "n_cells": 561947
+  },
+  "input_contract": {
+    "n_cells": 841922,
+    "n_genes": 8192,
+    "X_nnz": 98285588,
+    "X_canonical_csr_sha256": "94250d961066a3db47ba70dd76b3e94d3eada67d1daec50b48dfaf691217e99e",
+    "obs_fields": [
+      "sample_ID",
+      "organ",
+      "age",
+      "cell_type",
+      "sex",
+      "sex_inferred",
+      "concatenated_integration_covariates",
+      "integration_donor",
+      "integration_biological_unit",
+      "integration_sample_status",
+      "integration_library_platform_coarse",
+      "n_genes",
+      "_scvi_batch",
+      "_scvi_labels",
+      "LVL3",
+      "LVL2",
+      "LVL1",
+      "LVL0"
+    ],
+    "obs_names_json_sha256": "4329c9ea8d7ff1248282b276506092f3f8cf22ed5285d96955db9ee108cae354",
+    "obs_digests": {
+      "sample_ID": {
+        "categories_json_sha256": "54872125d24b5aa3261e260d65895ba08e10a041611f6824d6a2b614c5dd8101",
+        "codes_i32_sha256": "d1cc5e93b25b78233e4115a4953304f69fd2eabf8e49e167a774aedddb3e7b5b"
+      },
+      "organ": {
+        "categories_json_sha256": "602c3a943cbf4081d330340de3ef3eb29db840e2a849c4db31709f2b689f6900",
+        "codes_i32_sha256": "8f756c3eb5c5a4cae574b898cdce9904fb2f9080ef7280d8cfa4d9b028d5877b"
+      },
+      "age": {
+        "categories_json_sha256": "6b79f22ba2f861872717eb528fca1bf3ee684e1c33785a90ec15b213ffd1af4a",
+        "codes_i32_sha256": "65c71b4c0e03e5faa956135c8310c4b3c4b90dab00a0d44197726b06b514131d"
+      },
+      "cell_type": {
+        "categories_json_sha256": "3a3c994a353ba4a4eecde32da01469f14c1ac268ed3cd4192c6ea5a9c2957255",
+        "codes_i32_sha256": "4381293f651dea691797e36253bb110b406202ef0903eb231d5ef7bf81a83288"
+      },
+      "sex": {
+        "categories_json_sha256": "1c949923add214357181950d731dbcb6c077e5ae3b1568a84a6bf6f5371e6d90",
+        "codes_i32_sha256": "f1de96a87a47ccdaa805b59a5dbf892e7ef627547300bcdfb9f7a093bbad0032"
+      },
+      "sex_inferred": {
+        "categories_json_sha256": "1c949923add214357181950d731dbcb6c077e5ae3b1568a84a6bf6f5371e6d90",
+        "codes_i32_sha256": "f1de96a87a47ccdaa805b59a5dbf892e7ef627547300bcdfb9f7a093bbad0032"
+      },
+      "concatenated_integration_covariates": {
+        "categories_json_sha256": "53555b92bea2dad28630f3aa6a0dc5565ab7d078ae7a8e554c0f3041f26f47ac",
+        "codes_i32_sha256": "52912138455020292f30cbc23d1328773c51f9ec2c99a8f2717f4b4e88308bce"
+      },
+      "integration_donor": {
+        "categories_json_sha256": "566531f6d39f20f3ec53d4d336741fbf1737f65a361e4534a15f151e5726444a",
+        "codes_i32_sha256": "d1cc5e93b25b78233e4115a4953304f69fd2eabf8e49e167a774aedddb3e7b5b"
+      },
+      "integration_biological_unit": {
+        "categories_json_sha256": "cc920d9290929373c95571f045fb8a3fbdf62710350986303ce7b2cbeba38780",
+        "codes_i32_sha256": "24e6854f323676099048de781d4fe5521a6a0f081f5be4c1fc4f9255c3f7b7b2"
+      },
+      "integration_sample_status": {
+        "categories_json_sha256": "384e1692d8e509df1e898dadd5a8ec847fcbc39edeef5ef4ba254c9bf2cf13fe",
+        "codes_i32_sha256": "24e6854f323676099048de781d4fe5521a6a0f081f5be4c1fc4f9255c3f7b7b2"
+      },
+      "integration_library_platform_coarse": {
+        "categories_json_sha256": "32e8e1697e02cb8c4e7faea52f5de0d5a4185aef71d0a512cb6ec21344050a1c",
+        "codes_i32_sha256": "aa4a39fc80832112ffc468edbf7cfed344cf573d684b512f55dfab093391c643"
+      },
+      "n_genes": {
+        "f64_sha256": "684160cd8342913cb6566d74aa7c8678ac721b6f22973ddcdcbb434211bd52dc"
+      },
+      "_scvi_batch": {
+        "f64_sha256": "317fe7a36215aabf8466baf657f1134777cda5bcbd862823387c1ff0930b4c87"
+      },
+      "_scvi_labels": {
+        "f64_sha256": "b8d82b9a787280cb748490465f9c48238cd5da4372d8a94cb72d0b085dd92611"
+      },
+      "LVL3": {
+        "categories_json_sha256": "8fba0589a0328f39a16e01adbd90f7dce0af5ef7cbf2351438f9ce1d4e257221",
+        "codes_i32_sha256": "16211259b27ed61b55491ca3ff437e40d6b9b18bcee0c8b31212a0a5458aff6a"
+      },
+      "LVL2": {
+        "categories_json_sha256": "bbf8b75955535a9026537e87a1896c1db43cc7d150901f32f6387e844d8f401b",
+        "codes_i32_sha256": "3f27e0302885708b8c654f4c418199310b77322f1e59fd78c38eaaf2c7c522a4"
+      },
+      "LVL1": {
+        "categories_json_sha256": "aadf2483e2f9e6a2a58d4fb7da7f8ad86436188d811a6a89286da78e640930c5",
+        "codes_i32_sha256": "e78cee327f303b9e3cacfedf0c9e22f155d5db1e821106b69c026449651e4ae1"
+      },
+      "LVL0": {
+        "categories_json_sha256": "af09f63606b5a8b87beece1566ee931a081e9a653cf597ecc4ed73a598e6603e",
+        "codes_i32_sha256": "cd47658129d87c5d6bc4e7d8ea872c2927ffae611102af1582545b4650854528"
+      }
+    },
+    "obsm": {
+      "scanvi": {
+        "shape": [
+          841922,
+          24
+        ],
+        "f32_sha256": "ec4570c71f18b134831574884121eec8ed8d9966504cc4f9ea51832089ad93f9"
+      },
+      "X_pca": {
+        "shape": [
+          841922,
+          50
+        ],
+        "f32_sha256": "764a83c5f04abd8ee7ea836371fc2fe6442f1268b4e35c4b2b802ac5e704d9f0"
+      }
+    }
+  },
+  "obs_contract": {
+    "dropped_fields": [
+      "_scvi_batch",
+      "_scvi_labels"
+    ],
+    "pruned_categories": {
+      "cell_type": [
+        91,
+        68
+      ],
+      "LVL3": [
+        91,
+        68
+      ],
+      "LVL2": [
+        34,
+        16
+      ],
+      "LVL1": [
+        19,
+        4
+      ],
+      "LVL0": [
+        5,
+        1
+      ]
+    },
+    "continuous_from_categorical": [
+      "age"
+    ],
+    "trimmed_labels": {
+      "organ": 8
+    },
+    "published_fields": [
+      "sample_ID",
+      "organ",
+      "age",
+      "cell_type",
+      "sex",
+      "sex_inferred",
+      "concatenated_integration_covariates",
+      "integration_donor",
+      "integration_biological_unit",
+      "integration_sample_status",
+      "integration_library_platform_coarse",
+      "n_genes",
+      "LVL3",
+      "LVL2",
+      "LVL1",
+      "LVL0",
+      "total_counts"
+    ],
+    "published_digests": {
+      "sample_ID": {
+        "categories_json_sha256": "54872125d24b5aa3261e260d65895ba08e10a041611f6824d6a2b614c5dd8101",
+        "codes_i32_sha256": "34d3438f37cb504d26a969c6fd408eabc28b633bc5a60418ccb747a01b6ca1cf"
+      },
+      "organ": {
+        "categories_json_sha256": "5fb36e85e54f0fdd6517ffb99b571a8336bd6bac67732022e75033446efdf736",
+        "codes_i32_sha256": "5e59fcc10e018861a45ac7ff07d5c9ecc852d0196b26684ebf625dc3196a0c9e"
+      },
+      "age": {
+        "f64_sha256": "666003f58b2a78e40efa86ca98de264733737a3fd021f54bf942e6eaa4f448c7"
+      },
+      "cell_type": {
+        "categories_json_sha256": "c599001051356c44c2864d97918677b64d6182b1460f949620752f19dd349913",
+        "codes_i32_sha256": "928298a73f12f6b2e108d70f4114c9cb169465b56ad22d62418d98fa26b17828"
+      },
+      "sex": {
+        "categories_json_sha256": "1c949923add214357181950d731dbcb6c077e5ae3b1568a84a6bf6f5371e6d90",
+        "codes_i32_sha256": "1cec199712711a2536166662be2f8e4c41292dc0718bd9edf66b0244c7030d5b"
+      },
+      "sex_inferred": {
+        "categories_json_sha256": "1c949923add214357181950d731dbcb6c077e5ae3b1568a84a6bf6f5371e6d90",
+        "codes_i32_sha256": "1cec199712711a2536166662be2f8e4c41292dc0718bd9edf66b0244c7030d5b"
+      },
+      "concatenated_integration_covariates": {
+        "categories_json_sha256": "53555b92bea2dad28630f3aa6a0dc5565ab7d078ae7a8e554c0f3041f26f47ac",
+        "codes_i32_sha256": "839dcb34b367a6a918dfe07f3df2b1f9583cbf700f88a5e77f97b5537f526562"
+      },
+      "integration_donor": {
+        "categories_json_sha256": "566531f6d39f20f3ec53d4d336741fbf1737f65a361e4534a15f151e5726444a",
+        "codes_i32_sha256": "34d3438f37cb504d26a969c6fd408eabc28b633bc5a60418ccb747a01b6ca1cf"
+      },
+      "integration_biological_unit": {
+        "categories_json_sha256": "cc920d9290929373c95571f045fb8a3fbdf62710350986303ce7b2cbeba38780",
+        "codes_i32_sha256": "d8b526ae9fa58f53ec73d75b730106307bba63d89f3213ad8d3b58464f17fa48"
+      },
+      "integration_sample_status": {
+        "categories_json_sha256": "384e1692d8e509df1e898dadd5a8ec847fcbc39edeef5ef4ba254c9bf2cf13fe",
+        "codes_i32_sha256": "d8b526ae9fa58f53ec73d75b730106307bba63d89f3213ad8d3b58464f17fa48"
+      },
+      "integration_library_platform_coarse": {
+        "categories_json_sha256": "32e8e1697e02cb8c4e7faea52f5de0d5a4185aef71d0a512cb6ec21344050a1c",
+        "codes_i32_sha256": "d48c5e22259a129ffa407053510a9617c353b249a065977c2b2952b6dd941e4c"
+      },
+      "n_genes": {
+        "f64_sha256": "ba64f9fc377c1b549cc4fe136a119eec4f503494ee404be931ac7419e4f949f5"
+      },
+      "LVL3": {
+        "categories_json_sha256": "28143f08cf71e37fc2cb8c78603988d560edb42583401028321da9d5d00d96ce",
+        "codes_i32_sha256": "9c1564e3766d4112a2c70f2dc941d89ba5654eb2eb6e00a9195f9140117632d8"
+      },
+      "LVL2": {
+        "categories_json_sha256": "f93335a773ceb9341712201f1d93f494fd3b700ee6a5ac0d6470bb14e5fde3e7",
+        "codes_i32_sha256": "c2b801646548f90ed727fe4af5104d3c53dc522168446028be97c5e6d9ba628c"
+      },
+      "LVL1": {
+        "categories_json_sha256": "43c09152aefb931e46a69a09f27398cd587aeb2270fd31633b07c2e9718943f9",
+        "codes_i32_sha256": "931eb6c803ff6816eecd4eb8666372561c67d832229c6067bf8b2b89a87b9e6c"
+      },
+      "LVL0": {
+        "categories_json_sha256": "5db8575acb0d874ff0f82a7dfa3f36933db149070d892cbc868da4cbc6e3a4cd",
+        "codes_i32_sha256": "d8b526ae9fa58f53ec73d75b730106307bba63d89f3213ad8d3b58464f17fa48"
+      },
+      "total_counts": {
+        "f64_sha256": "e8d22f6c7bfddf1bd9551d623f08f959f95f47d5edab70b9969bb74597f95920"
+      }
+    },
+    "total_counts_over": "each cell's sum over every gene of the CELLxGENE release (31,867), before the published genes are selected"
+  },
+  "analysis_contract": {
+    "neighbors": {
+      "use_rep": "scanvi",
+      "n_neighbors": 15,
+      "random_state": 0,
+      "connectivities_nnz": 12529890,
+      "connectivities_canonical_csr_sha256": "59857f4c973e6c6228d06c4c4a04efdd5e2b0a4bf9a3426834ec36c4fd45ea8a"
+    },
+    "umap": {
+      "min_dist": 0.5,
+      "random_state": 0,
+      "embeddings": {
+        "1d": {
+          "shape": [
+            560646,
+            1
+          ],
+          "minimum": -26.740264892578125,
+          "maximum": 39.66715621948242,
+          "mean": 5.313188552856445,
+          "standard_deviation": 16.238800048828125,
+          "f32_sha256": "49bd1473f24014ad612e0647ff27f1cef85a5c4e37c6640f49a5e678c413af72"
+        },
+        "2d": {
+          "shape": [
+            560646,
+            2
+          ],
+          "minimum": -10.280327796936035,
+          "maximum": 18.080331802368164,
+          "mean": 3.444303512573242,
+          "standard_deviation": 7.345816135406494,
+          "f32_sha256": "a68d9e91d329c7cdfe128b3c8fc9f65b4c718dacc6176a30c0a22a52beeb1137"
+        },
+        "3d": {
+          "shape": [
+            560646,
+            3
+          ],
+          "minimum": -8.199485778808594,
+          "maximum": 17.47859001159668,
+          "mean": 5.156023025512695,
+          "standard_deviation": 5.376550197601318,
+          "f32_sha256": "9aa25494dcadf73552e999fc7eb3776d089a4acfd6b2c31ab0de9e9797db1b82"
+        }
+      }
+    },
+    "gene_naming": {
+      "census": {
+        "passed_through": 0,
+        "named_by_hgnc": 1783,
+        "named_by_ensembl": 0,
+        "unnamed": 17,
+        "absent_from_both": 0,
+        "shared_symbol": 0,
+        "published": 1800
+      },
+      "published_names_json_sha256": "1aea81d544b2e8312fc400b68e49cfa434e0b501b3b367386d0d87f2bec41c00"
+    },
+    "gene_selection": {
+      "required_places": {
+        "CD3E": 393,
+        "CD14": 63,
+        "LYZ": 35,
+        "PTPRC": 432,
+        "MS4A1": 800,
+        "NKG7": 23
+      },
+      "published_ids_json_sha256": "94fc0441ec9db403b183385ef18583bacde42ba2a4c4864f1feb021fb85a564f"
+    }
+  },
+  "gene_naming": {
+    "releases": "sources/gene-symbols.json",
+    "accession_name_column": "ensembl_gene_id"
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/suo.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "suo",
+      "name": "Developing human immune system (Suo)",
+      "description": "Mapping the developing human immune system across organs. Its genes are the 1,800 most variable genes of the study's CELLxGENE release (Pearson residuals, per donor), each named by its symbol or else by its Ensembl accession; total_counts counts every gene of the release.",
+      "citation": {
+        "text": "Suo C, Dann E, Goh I, et al. Mapping the developing human immune system across organs. Science. 2022;376(6597):eabo0510. doi:10.1126/science.abo0510.",
+        "url": "https://doi.org/10.1126/science.abo0510"
+      },
+      "source": {
+        "name": "E-MTAB-11343",
+        "url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11343"
+      },
+      "defaults": {
+        "embedding1d": "X_umap_1d",
+        "embedding2d": "X_umap_2d",
+        "embedding3d": "X_umap_3d",
+        "latentKey": "scanvi",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "field": "total_counts",
+        "over": "all genes"
+      }
+    },
+    "uns_neighbors": {
+      "connectivities_key": "connectivities",
+      "params": {
+        "n_neighbors": 15,
+        "method": "umap",
+        "random_state": 0,
+        "metric": "euclidean",
+        "use_rep": "scanvi"
+      }
+    },
+    "obsm": {
+      "X_umap_1d": {
+        "origin": "umap",
+        "dimension": 1
+      },
+      "X_umap_2d": {
+        "origin": "umap",
+        "dimension": 2
+      },
+      "X_umap_3d": {
+        "origin": "umap",
+        "dimension": 3
+      },
+      "X_pca": {
+        "origin": "source",
+        "source_key": "X_pca",
+        "columns": [
+          0,
+          1
+        ]
+      },
+      "scanvi": {
+        "origin": "source",
+        "source_key": "scanvi",
+        "columns": null
+      }
+    },
+    "recorded": {
+      "expression": {
+        "shape": [
+          560646,
+          1800
+        ],
+        "nnz": 305949982,
+        "canonical_csr_sha256": "0e3954110cbd4c26764bdf448c5d55b120177ef544ccd566297cabc8bb27ffd4"
+      },
+      "outlier_quantiles": {
+        "sample_ID": {
+          "f32_sha256": "6f15fb1bc301b02195617b852bc6548ce8bf09f872c99631cfa0c5d476f7d022"
+        },
+        "organ": {
+          "f32_sha256": "832b811fc322a9c800531f4a4bdb3f86e25a528b15a67a427e602694aceaef6b"
+        },
+        "cell_type": {
+          "f32_sha256": "a9051a06317d580d38faa06474b061f7eb4f0372d4a3a3a4e2ad295843a00d3d"
+        },
+        "sex": {
+          "f32_sha256": "4735cb7aa55928960164c23daac3f36afef9794d8c86b951230e1751116316f0"
+        },
+        "sex_inferred": {
+          "f32_sha256": "4735cb7aa55928960164c23daac3f36afef9794d8c86b951230e1751116316f0"
+        },
+        "concatenated_integration_covariates": {
+          "f32_sha256": "82bb29e3058dfd2d3bc9f219b3ddfa4fac7e0a7200354e1dafac485398958744"
+        },
+        "integration_donor": {
+          "f32_sha256": "6f15fb1bc301b02195617b852bc6548ce8bf09f872c99631cfa0c5d476f7d022"
+        },
+        "integration_biological_unit": {
+          "f32_sha256": "acc116e6a0a5323e8b5ffec721a81c809f7c5bbc8b3584bfc5e2aaf80b98882f"
+        },
+        "integration_sample_status": {
+          "f32_sha256": "acc116e6a0a5323e8b5ffec721a81c809f7c5bbc8b3584bfc5e2aaf80b98882f"
+        },
+        "integration_library_platform_coarse": {
+          "f32_sha256": "c2f36e9df59ec4a3d1541149bebfbf4f35cc9c4fc9f6f59e8e93e8193b8f0d13"
+        },
+        "LVL3": {
+          "f32_sha256": "a9051a06317d580d38faa06474b061f7eb4f0372d4a3a3a4e2ad295843a00d3d"
+        },
+        "LVL2": {
+          "f32_sha256": "431c4ec34cac37b3fa337ea302c512fa681e91929ffc0a540f5ad516e3448a9a"
+        },
+        "LVL1": {
+          "f32_sha256": "90056357d087205d2fa2398904cd33434f640ab7faefefac0e2e48f20dbc457f"
+        },
+        "LVL0": {
+          "f32_sha256": "acc116e6a0a5323e8b5ffec721a81c809f7c5bbc8b3584bfc5e2aaf80b98882f"
+        }
+      },
+      "store": {
+        "file_count": 10348,
+        "total_bytes": 574403094,
+        "sha256": "fce0be751eff454eb23f0e5b345746992b4d457a6e3b85d6060b47a37f9806c3"
+      }
+    }
+  },
+  "gene_selection": {
+    "release": {
+      "file": "cellxgene/suo-hsc-immune-b473ee9c-3243-45e3-a08d-28730ec07452.h5ad",
+      "url": "https://datasets.cellxgene.cziscience.com/b473ee9c-3243-45e3-a08d-28730ec07452.h5ad",
+      "size_bytes": 7212726927,
+      "sha256": "35f7230870125a13482fac4a3d796886a19c184ee82605748adebfdd8b7c4577",
+      "cellxgene_dataset_id": "48101fa2-1a63-4514-b892-53ea1d3a8657",
+      "cellxgene_dataset_version_id": "b473ee9c-3243-45e3-a08d-28730ec07452",
+      "description": "The study's CELLxGENE Discover release: the raw counts of every gene measured (raw.X), the cells' donors and the Ensembl gene ids. Redistributable under CC BY 4.0, but never copied into this repository: the builder reads it from --source-dir and refuses any other bytes.",
+      "n_cells": 589390,
+      "n_genes": 31867,
+      "X_nnz": 1332739093,
+      "gene_ids_json_sha256": "548e51b6c0a142f440ad9b000f220bd9df5ab93fe54df4b46ced217405f39a36",
+      "batch_field": "donor_id",
+      "gene_name_field": "feature_name"
+    },
+    "cells": {
+      "integration_prefix": "Suo_",
+      "n_cells": 560646
+    },
+    "method": "analytic Pearson residuals (Lause, Berens & Kobak 2021, Genome Biology 22:258), scanpy.experimental.pp.highly_variable_genes(flavor='pearson_residuals', n_top_genes, batch_key=<the donor>, theta, clip=None) on the release's raw counts of the published cells; the genes published are the ones it selects (scripts/gene_selection.py)",
+    "n_top_genes": 1800,
+    "theta": 100,
+    "required": [
+      "CD3E",
+      "CD14",
+      "LYZ",
+      "PTPRC",
+      "MS4A1",
+      "NKG7"
+    ],
+    "size": "The count is what the GitHub Pages site leaves room for: it holds every sample, the catalog and the starting views, and may be 1 GB at most."
+  }
+}

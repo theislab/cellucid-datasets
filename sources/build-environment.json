@@ -1,0 +1,210 @@
+{
+  "schema_version": 3,
+  "purpose": "The one host and environment every published sample store is built in. scripts/pinned_build.py checks all of it before a source is read, and every builder refuses to run anywhere it does not hold. `pinned_build.py repin-host` writes the host and its runtime from the host it runs on (requirements_lock_sha256, the interpreter, platform_system to conda_packages, zlib_runtime_version, blas), and `pinned_build.py repin-producer` writes cellucid_producer; thread_environment and the two seeds are the build's own choices.",
+  "requirements_lock": "requirements-build.lock",
+  "requirements_lock_sha256": "8820de7702286c8f1d1b33d1ad16bb6d3abf245afa7684769b44013f8e913271",
+  "python_version": "3.12.13",
+  "implementation": "CPython",
+  "platform_system": "Linux",
+  "platform_machine": "x86_64",
+  "libc": "glibc 2.43",
+  "cpu_model": "AMD EPYC 9745 128-Core Processor",
+  "image": {
+    "name": "cellucid-dev",
+    "base_digest": "sha256:916c9fb63a8340822589dd5c821dae82e8012106bb8515a72f278d97f277446a",
+    "ubuntu_snapshot": "20261219T000000Z"
+  },
+  "conda_packages": [
+    "_openmp_mutex 4.5 20_gnu",
+    "bzip2 1.0.8 hda65f42_10",
+    "ca-certificates 2026.11.20 hbd8a1cb_0",
+    "ld_impl_linux-64 2.46.1 default_hbd61a6d_103",
+    "libexpat 2.11.0 hd2095e1_0",
+    "libffi 3.7.0 h81df57d_1",
+    "libgcc 16.2.0 ha9f2e26_9",
+    "libgomp 16.2.0 he0feb66_9",
+    "liblzma 5.8.5 h7cc23a3_0",
+    "libnsl 2.0.1 hb9d3cd8_1",
+    "libsqlite 3.55.0 h0737f62_100",
+    "libuuid 2.42.4 hcfc3c73_1",
+    "libxcrypt 4.5.2 hebe6cf0_0",
+    "libzlib 1.3.2 hc0fcb76_4",
+    "ncurses 6.6 hdb14827_1",
+    "openssl 3.6.5 h781a0a9_0",
+    "python 3.12.13 h8ab3286_1_cpython",
+    "readline 8.3 h45f7bd0_2",
+    "tk 8.6.13 noxft_h1df4ec4_4",
+    "tzdata 2026e h5d301ff_0",
+    "zstd 1.5.7 hb78ec9c_7"
+  ],
+  "zlib_runtime_version": "1.3.2",
+  "blas": [
+    {
+      "prefix": "libopenblas",
+      "internal_api": "openblas",
+      "version": "0.3.23.dev",
+      "architecture": "Cooperlake",
+      "threading_layer": "pthreads"
+    },
+    {
+      "prefix": "libscipy_openblas",
+      "internal_api": "openblas",
+      "version": "0.3.29.dev",
+      "architecture": "SkylakeX",
+      "threading_layer": "pthreads"
+    }
+  ],
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "python_hash_seed": "0",
+  "root_random_seed": 0,
+  "cellucid_producer": {
+    "repository": "https://github.com/theislab/cellucid-python",
+    "version": "0.9.10",
+    "source_tree_manifest_sha256": "e6238ce46876b2438673680027a631f4f1531e2d70047612e9dc23ac2022842b",
+    "manifest_definition": "SHA-256 of the `shasum -a 256` manifest over exactly the source_files paths below, in the listed LC_ALL=C order, using repository-relative POSIX paths.",
+    "manifest_scope": "Exactly the producer modules cellucid.prepare() executes: the cellucid entries sys.modules holds once cellucid.prepare is imported. Modules outside that set - the Jupyter viewer, the HTTP server, session bundles, the web cache, the command line - cannot reach the bytes prepare() writes, so pinning them reports a difference where the store has none. The builder recomputes the executed set on every run and refuses to build when prepare() reaches a module this list omits, so the list cannot silently stop covering the producer. Every path is named rather than matched by a directory pattern, so a producer file that is renamed or removed fails by name. The interpreter, the exact installed distribution set and the producer release are pinned separately by python_version, requirements_lock_sha256 and version.",
+    "source_files": [
+      {
+        "path": "src/cellucid/__init__.py",
+        "sha256": "c58218152d8bdb5ba68a2656dad04de01d2069c5d3a791a2bdacc4ade6062726"
+      },
+      {
+        "path": "src/cellucid/_addresses.py",
+        "sha256": "909860bd5ede385d27783d428bfc841a7e03547add9b7ea9979554439a0dfee2"
+      },
+      {
+        "path": "src/cellucid/_anndata_files.py",
+        "sha256": "79e1be3fe844704c00a94a11543266efdf8f0110cb39e71468cb8057507d416d"
+      },
+      {
+        "path": "src/cellucid/_cell_names.py",
+        "sha256": "5b28f037a08ba3345d258af395a114a3c854ff4e84b24cdc772519fab2ffe84c"
+      },
+      {
+        "path": "src/cellucid/_console.py",
+        "sha256": "1eb2678475999466ee2e4a13de33791ce1845dd98cc5257d6bd2178c30afb517"
+      },
+      {
+        "path": "src/cellucid/_contracts.py",
+        "sha256": "97362f5d00375b40c1aa51ee434dd713b0178582b6c7ba2f3b0c10042a651cc3"
+      },
+      {
+        "path": "src/cellucid/_file_versions.py",
+        "sha256": "79c4b986fd3a095c7b7dde728bed98863a8db097c51efa8ba54b3a9eb1359ca3"
+      },
+      {
+        "path": "src/cellucid/_launch_defaults.py",
+        "sha256": "1815d1cacb50626688baaf307baca1079f721226a85575b747abc53428b406a5"
+      },
+      {
+        "path": "src/cellucid/_non_finite.py",
+        "sha256": "4df61e2e6cbca332338d1571aedaa1a363fccdc0da512762dbc683da2fbd8486"
+      },
+      {
+        "path": "src/cellucid/_owners.py",
+        "sha256": "6720a8a7a17a4a4f610c2bd89a677654543b2083e73c5a7f4e73d301b7268163"
+      },
+      {
+        "path": "src/cellucid/_plural.py",
+        "sha256": "60966931435053381d724a161f2e11d279ee1b8e3dd4129cb8b513c8826ff8dd"
+      },
+      {
+        "path": "src/cellucid/_refusal.py",
+        "sha256": "f1c8ac2d35bcb42d8c22800ad440fd7e34ce50b8c0d6f76a06fba264eb4f0432"
+      },
+      {
+        "path": "src/cellucid/_scanpy_colors.py",
+        "sha256": "50acb70008ff9701b3e8a4993967c12715165013c0e2ecf7292b6d140a8d0b87"
+      },
+      {
+        "path": "src/cellucid/_scratch.py",
+        "sha256": "984869ec873153ac5287c2d71561852f4c9503647e62f99094a39e87ea1cd13b"
+      },
+      {
+        "path": "src/cellucid/_source_arrays.py",
+        "sha256": "bccd58de6cee9b5b5ea72a6a1d8eac1c2d4c2e344b867858488ff9a24b0d224a"
+      },
+      {
+        "path": "src/cellucid/_whole_file.py",
+        "sha256": "b3249287bbb27d203ba82b3cba800e61392d8b278fab237964a8ce172e5e33b1"
+      },
+      {
+        "path": "src/cellucid/data_mapping.py",
+        "sha256": "e23c4dae76703b4aae53cd669a0daa1bda96548b4d9bde3cce78a502f77816a5"
+      },
+      {
+        "path": "src/cellucid/prepare_data/__init__.py",
+        "sha256": "d4c4180f77eb20bd0dd34fa35d75d22a30843963cc09d093aed183cc0c39ef33"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_cell_totals.py",
+        "sha256": "db00a0e63ec2069b30956f3546b2a2d05c2bf777cd01211b7c5dd21ff13427ff"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_data.py",
+        "sha256": "aad888396a19d021ac4429150648b7dead8526da92f3772246bc590f8246842a"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_estimated_counts.py",
+        "sha256": "b1dbd8e0ee2151eca0b4622045852ad84432dd5645a7033289c04e9e539825bd"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_gene_major.py",
+        "sha256": "6274ecdb61e758de9f83647ca01aee4ae89ac76b5b6c686fd98bac279603df03"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_inputs.py",
+        "sha256": "b1fa14ab439f858435ff24a764b5dc6b240a71631f2739e36c891d6e29ef0dc0"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_layers.py",
+        "sha256": "64b1564f17c68ff74f1a0eafe423ec935deba073fdb032112480f35f7df074be"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_mudata.py",
+        "sha256": "29dbc58b41e08b351e85d40c5165758e5a9dc9d4f2c7ffed7e76f5e558b1f386"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_outliers.py",
+        "sha256": "9d21661c955b672ce1f476f2f032b39dcc833cef65fd7de336a36d331b5587b1"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_prepare.py",
+        "sha256": "5916276348d86c30c9fca915e1d6330c686259126da1499cb98a7d545bac3c9e"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_priority.py",
+        "sha256": "955f5a866b82f90780c76e6b2630606671168f7ba6f31bef835c37282d77b133"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_record.py",
+        "sha256": "deacc072044890d76c997f526e8e8d0e05383f5e9c607758c6237aaff89de429"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_store.py",
+        "sha256": "41302003a6ac17fa38d033148e706cf35490f4eaf0bd2184c67e2dc600c1dfd6"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_tissue.py",
+        "sha256": "11891059600ad02b181935d56302848f0a36655f961749991d988b379b648110"
+      },
+      {
+        "path": "src/cellucid/prepare_data/_totals.py",
+        "sha256": "03dadb6eb31ea9f9e589568c45bac91330ab6528df955c95f0ec6a501d962f38"
+      },
+      {
+        "path": "src/cellucid/session_codecs.py",
+        "sha256": "791dbede60b62ffa8fd688a8080566a8f5a8e2fdb773d8dc32ad67d658ded23d"
+      },
+      {
+        "path": "src/cellucid/subsample.py",
+        "sha256": "bcdcfa637a7539adde3e6d3eec0004dd48968a97ea59095d5b3463b9c6ce23b9"
+      }
+    ]
+  }
+}

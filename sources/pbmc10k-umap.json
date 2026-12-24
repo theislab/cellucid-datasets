@@ -1,0 +1,196 @@
+{
+  "schema_version": 4,
+  "dataset_id": "pbmc10k-umap",
+  "builder": "scripts/build_pbmc10k.py",
+  "source": {
+    "file": "pbmc_10k_v3_filtered_feature_bc_matrix.h5",
+    "url": "https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_10k_v3/pbmc_10k_v3_filtered_feature_bc_matrix.h5",
+    "size_bytes": 37491093,
+    "sha256": "ebc5dedc938830e20f8e1aafb893b0a9e0bf88584f3ef2d00b232dd277a188af",
+    "published_file": "anndata/pbmc10k_v3_filtered_feature_bc_matrix.h5",
+    "description": "The filtered feature-barcode matrix of 10x Genomics' public dataset \"10k PBMCs from a Healthy Donor (v3 chemistry)\", written by Cell Ranger 3.0.0: the file the pbmc10k sample publishes byte for byte, read from anndata/.",
+    "redistribution": "Redistributable under CC BY 4.0 with its attribution. The store publishes its counts unchanged, with a UMAP and Leiden clusters computed from them, and says so in its description.",
+    "upstream_url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+  },
+  "citation": {
+    "text": "10k PBMCs from a Healthy Donor (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.0.0. 10x Genomics. 2018.",
+    "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "10x Genomics, licensed under CC BY 4.0. Counts unmodified; a UMAP and Leiden clusters computed from them."
+  },
+  "ownership": {
+    "source_owned": [
+      "raw integer counts X, every cell and every gene, in Cell Ranger's order",
+      "the cell barcodes and the Ensembl gene accessions"
+    ],
+    "derived": [
+      "each cell's total_counts and n_genes over every gene",
+      "gene names from the two releases sources/gene-symbols.json records (HGNC's approved symbols, then Ensembl release 109's names), the var index; every gene is published, a gene with no symbol under its accession, and the Cell Ranger accession is kept as var['ensembl_gene_id']",
+      "on a working copy: normalize_total to 10,000, log1p, 2,000 highly variable genes (Seurat flavor), a 50-component PCA on them, published as obsm['X_pca']",
+      "one 15-nearest-neighbor graph on that PCA, which is also the published connectivity",
+      "the 2D UMAP of that graph",
+      "Leiden clusters of that graph (igraph's Leiden, two iterations, resolution 1), obs['leiden']"
+    ]
+  },
+  "input_contract": {
+    "format": "tenx-h5",
+    "n_cells": 11769,
+    "n_genes": 33538,
+    "nnz": 24825783,
+    "X_canonical_csr_sha256": "3f9becbd0a986c33f91202edcce212d97115b1441ab1a4adb3d8eb4b3099f72d",
+    "barcodes_json_sha256": "a143dea899c541509169b5f10954de8e71aaa7157691c5eb6078cb76cc061ae3",
+    "accessions_json_sha256": "2e2a44ac9a6e4d46cb53bd5ecabf56636fe94ff2d5e0a20b38de80fa953a659a"
+  },
+  "obs_contract": {
+    "published_fields": [
+      "total_counts",
+      "n_genes",
+      "leiden"
+    ]
+  },
+  "analysis_contract": {
+    "normalize_total": {
+      "target_sum": 10000.0
+    },
+    "highly_variable_genes": {
+      "n_top_genes": 2000,
+      "flavor": "seurat",
+      "positions_json_sha256": "ccc15c44e7ec170e1e39e60dd2d7e8e26c2fa480f10905f6a663421d98f4c1ec"
+    },
+    "pca": {
+      "n_comps": 50,
+      "svd_solver": "arpack",
+      "random_state": 0,
+      "embedding": {
+        "shape": [
+          11769,
+          50
+        ],
+        "minimum": -9.811737060546875,
+        "maximum": 33.96043395996094,
+        "mean": -2.970854779960064e-07,
+        "standard_deviation": 1.436069130897522,
+        "f32_sha256": "c364c5a4417bdec6e86102878864a5287d003a7a673238c25feb960419481431"
+      }
+    },
+    "neighbors": {
+      "use_rep": "X_pca",
+      "n_neighbors": 15,
+      "random_state": 0,
+      "connectivities_nnz": 267414,
+      "connectivities_canonical_csr_sha256": "c349b7a0c1ef453e0e79767d585d4392866b234dbd1cf1acb37875f9eee4ddd6"
+    },
+    "umap": {
+      "min_dist": 0.5,
+      "random_state": 0,
+      "embeddings": {
+        "2d": {
+          "shape": [
+            11769,
+            2
+          ],
+          "minimum": -10.195266723632812,
+          "maximum": 14.903478622436523,
+          "mean": 4.257406711578369,
+          "standard_deviation": 5.925030708312988,
+          "f32_sha256": "1209613a03533de44846916a9f134c7a0522efc3dd50c490cdb8febcaac44382"
+        }
+      }
+    },
+    "leiden": {
+      "flavor": "igraph",
+      "n_iterations": 2,
+      "resolution": 1.0,
+      "random_state": 0,
+      "n_clusters": 20,
+      "categories_json_sha256": "f3051efd692a106ea430979f5e046adb3ba0dc6a2fb7b9f26fd7086b53ad13c8",
+      "codes_i32_sha256": "749a53dcf23ab0821bbb79c096465648edfdf4b27425bc605aaf222df01c898e"
+    },
+    "gene_naming": {
+      "census": {
+        "passed_through": 0,
+        "named_by_hgnc": 25463,
+        "named_by_ensembl": 126,
+        "unnamed": 7522,
+        "absent_from_both": 379,
+        "shared_symbol": 48,
+        "published": 33538
+      },
+      "published_names_json_sha256": "113b6767feb5a655b8121366290d7c5aa3beea424d56d8240cea8ac2fab4c52f"
+    }
+  },
+  "gene_naming": {
+    "releases": "sources/gene-symbols.json",
+    "accession_name_column": "ensembl_gene_id"
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/pbmc10k-umap.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "pbmc10k-umap",
+      "name": "10k PBMCs with a UMAP and Leiden clusters (10x Genomics)",
+      "description": "10x Genomics' 10k PBMCs from a healthy donor (v3 chemistry, Cell Ranger 3.0.0; CC BY 4.0): every cell and gene with its raw counts unchanged, and a UMAP and Leiden clusters computed from them by Scanpy's standard workflow. The raw file is the 10k PBMCs sample.",
+      "citation": {
+        "text": "10k PBMCs from a Healthy Donor (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.0.0. 10x Genomics. 2018.",
+        "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+      },
+      "source": {
+        "name": "10x Genomics: 10k PBMCs from a Healthy Donor (v3 chemistry)",
+        "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+      },
+      "defaults": {
+        "embedding2d": "X_umap_2d",
+        "latentKey": "X_pca",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "field": "total_counts",
+        "over": "all genes"
+      }
+    },
+    "uns_neighbors": {
+      "connectivities_key": "connectivities",
+      "params": {
+        "n_neighbors": 15,
+        "method": "umap",
+        "random_state": 0,
+        "metric": "euclidean",
+        "use_rep": "X_pca"
+      }
+    },
+    "obsm": {
+      "X_umap_2d": {
+        "origin": "umap",
+        "dimension": 2
+      },
+      "X_pca": {
+        "origin": "pca"
+      }
+    },
+    "recorded": {
+      "expression": {
+        "shape": [
+          11769,
+          33538
+        ],
+        "nnz": 24825783,
+        "canonical_csr_sha256": "3f9becbd0a986c33f91202edcce212d97115b1441ab1a4adb3d8eb4b3099f72d"
+      },
+      "outlier_quantiles": {
+        "leiden": {
+          "f32_sha256": "2ab893d74ea62c62b5b634edd5d46c72d9d1e342de43ea785cef7cb2f7c37f7f"
+        }
+      },
+      "store": {
+        "file_count": 972,
+        "total_bytes": 33480745,
+        "sha256": "4c24bf1e7e86dd6ffaadb34851ad61fe270d2d974d0e17f8892dc9fea73f9a3e"
+      }
+    }
+  }
+}

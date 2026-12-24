@@ -1,0 +1,178 @@
+{
+  "schema_version": 4,
+  "dataset_id": "wu",
+  "builder": "scripts/build_study.py",
+  "source": {
+    "files": [
+      {
+        "file": "wu2020.h5mu",
+        "url": "https://exampledata.scverse.org/scirpy/wu2020.h5mu",
+        "size_bytes": 594474900,
+        "sha256": "f60a08d946bc7a5b61ae68a65f40efbba6f17584ee5702a9fbc21d4665a3fdd2",
+        "description": "Every cell of the study with its RNA counts, the authors' clusters and UMAP, and its receptor chains as AIRR records."
+      }
+    ],
+    "description": "The study's GEO series GSE139555 as scirpy, the scverse package for receptors, publishes it for its tutorial. The sample is the study's three patients with kidney cancer.",
+    "redistribution": "NCBI places no restriction on the use or distribution of GEO data, and notes that its submitters may hold rights in it; the submission states none. The scverse file states no terms of its own.",
+    "upstream_accession": "GSE139555",
+    "upstream_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555"
+  },
+  "citation": {
+    "text": "Wu TD, Madireddi S, de Almeida PE, et al. Peripheral T cell expansion predicts tumour infiltration and clinical response. Nature. 2020;579(7798):274–278. doi:10.1038/s41586-020-2056-8.",
+    "url": "https://doi.org/10.1038/s41586-020-2056-8"
+  },
+  "ownership": {
+    "source_owned": [
+      "raw integer counts X of every cell of patients Renal1, Renal2 and Renal3",
+      "obs['patient'], obs['sample'] and obs['cluster'], the authors' (11 cells have no cluster)",
+      "the authors' UMAP obsm['X_umap']",
+      "each receptor chain's V gene and CDR3 (obs['TRA_v'], obs['TRA_cdr3'], obs['TRB_v'], obs['TRB_cdr3']), of the chain most read",
+      "the genes' names, symbols as the file gives them"
+    ],
+    "derived": [
+      "obs['tissue'], the source's NAT spelled Normal adjacent tissue",
+      "obs['clone'], obs['clone_size'] and obs['chains'], by the rule Cellucid reads a table of receptors with (scripts/receptors.py); the authors' own clonotypes are left out",
+      "each cell's total_counts and n_genes over every gene of the source",
+      "the genes counted in at least one of the cells"
+    ]
+  },
+  "input_contract": {
+    "format": "h5mu",
+    "n_cells": 19967,
+    "n_genes": 30727,
+    "nnz": 17081402,
+    "X_canonical_csr_sha256": "66f4213494e6fd674e503e8bc2deae3c0dcf66268b151653ff9c0d2b978c883b",
+    "genes_json_sha256": "36d1face30c2f298ad0259b10255fd73d014b42c23bb75f0b22be2d6f51c2532",
+    "obs_names_json_sha256": "3548862017b665ccb16218a22e6f790cd442c567a49bdc69940a707c2ac43ab7"
+  },
+  "obs_contract": {
+    "published_fields": [
+      "patient",
+      "tissue",
+      "sample",
+      "cluster",
+      "clone",
+      "clone_size",
+      "chains",
+      "TRA_cdr3",
+      "TRA_v",
+      "TRB_cdr3",
+      "TRB_v",
+      "total_counts",
+      "n_genes"
+    ],
+    "published_digests": {
+      "patient": {
+        "categories_json_sha256": "4374f73c49ee22b9de05609c70c66d70cff2435bb558b301391db67642ac0b92",
+        "codes_i32_sha256": "13d7c03430afe8faaada40e32dafb458ae30e284db0f148361b367accd39e5e1"
+      },
+      "tissue": {
+        "categories_json_sha256": "427680bb4c66cd399220eebcd0de619c1999478f7765fc4775fb9bb47fed2814",
+        "codes_i32_sha256": "a0ba8f835b1e849d7f24ed22846ad396b0e7c73d38f252f226666b51ffa80045"
+      },
+      "sample": {
+        "categories_json_sha256": "7a98f2015d5b06d7ae407b9d19f31e79a29355ad5befab9a718e5e47f5c9dd44",
+        "codes_i32_sha256": "289a21d6644119dfcd27f141a942e3e2802deb20a067ece74b1ee6ea8df42a70"
+      },
+      "cluster": {
+        "categories_json_sha256": "d0773d635e1041c50e85cb797dd21ef34206a5461355b784a1073c18591f3542",
+        "codes_i32_sha256": "35586bb17e07b0ca22a2f9e0c094ba677a4e72454dfa088f56d6e0b9ec3f2d3b"
+      },
+      "clone": {
+        "categories_json_sha256": "3361dfb690f2bb213cef53de387aa2fb7fbfc605b782570acebd3cd609d6c6d2",
+        "codes_i32_sha256": "801af58a4f560af1bd36c6d58f8b09642e60d3f46b136b8b8cc7ca1b1e9bf1e3"
+      },
+      "clone_size": {
+        "f64_sha256": "922d42728a21e1d007e23cc72ac83599767d1a4439baf9a6506bd1ad09eb6621"
+      },
+      "chains": {
+        "categories_json_sha256": "f6c88949b9f5a370a6b3e9ff110e524d3fe76bfd0878e49973f826bda0307eeb",
+        "codes_i32_sha256": "b2aad312ec818e2187a112a8938d7e9435b01f046dd68ed2ac753d19f2803730"
+      },
+      "TRA_cdr3": {
+        "categories_json_sha256": "d164b2a9edfda644845b8a9c943c183fe1a79462758a8e96f307225276c96320",
+        "codes_i32_sha256": "096c3ce5e9fab4537faa7b9445d5f784c88be3d3ba814a03a2112ff71968d513"
+      },
+      "TRA_v": {
+        "categories_json_sha256": "3980e9c88f5a2c7b451ed23d9d280ccbabda9e4b634f2e53147b0701338f5d08",
+        "codes_i32_sha256": "57e75bb1dded0356891d08aa2061b70672494b403901b207bcc587fc1e6ab817"
+      },
+      "TRB_cdr3": {
+        "categories_json_sha256": "42a0c8dee2fe28ba4d363995bc585e20d89978f78e52637fba90e2a76c7c5d9d",
+        "codes_i32_sha256": "3e2ec443da342bef383163d682feec30eed556bdfb46a8a6c8b8c75f0b73e9fa"
+      },
+      "TRB_v": {
+        "categories_json_sha256": "8c2a90c9b48722fbff865dfc34009a06253accf66909ff136ab2ee6ab5a91fd7",
+        "codes_i32_sha256": "b92d3a522ba5c081fb8e127c6c5ba0a078c3841008fb66e01dfee7bc979fbeb7"
+      },
+      "total_counts": {
+        "f64_sha256": "6a0cd0e76c646731fb52221b15a7c6b4b54035072f1cf1571931265ff3c56936"
+      },
+      "n_genes": {
+        "f64_sha256": "afa783a23734019fb7302d4ddd2d868903cba387eff41de07efd6f2db384ad4b"
+      }
+    }
+  },
+  "analysis_contract": {
+    "receptors": {
+      "cells_with_a_receptor": 13774,
+      "cells_with_a_clone": 12575,
+      "cells_of_one_chain": 890,
+      "cells_of_two_cells": 309,
+      "clones": 6392,
+      "clones_of_two_cells_or_more": 829,
+      "clones_in_two_samples_or_more": 459
+    },
+    "counted_genes": {
+      "published": 19808
+    }
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/wu.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "wu",
+      "name": "Kidney cancer T cells and clones (Wu)",
+      "description": "T cells of three patients with kidney cancer, from the tumor, the normal tissue beside it and the blood, with their raw counts, the authors' clusters and UMAP, and each cell's T cell receptor. A clone is the cells of one patient whose receptor chains have the same V genes and the same CDR3; its size counts the cell's own sample.",
+      "citation": {
+        "text": "Wu TD, Madireddi S, de Almeida PE, et al. Peripheral T cell expansion predicts tumour infiltration and clinical response. Nature. 2020;579(7798):274–278. doi:10.1038/s41586-020-2056-8.",
+        "url": "https://doi.org/10.1038/s41586-020-2056-8"
+      },
+      "source": {
+        "name": "GSE139555",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139555"
+      },
+      "defaults": {
+        "embedding2d": "X_umap",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "field": "total_counts",
+        "over": "all genes"
+      }
+    },
+    "obsm": {
+      "X_umap": {
+        "origin": "source"
+      }
+    },
+    "recorded": {
+      "expression": {
+        "shape": [
+          19967,
+          19808
+        ],
+        "nnz": 17081402,
+        "canonical_csr_sha256": "7b5083f6d9c97ae1cc22e6e589fb0b5fcf25c3f0ac3f49233fc8647eeee3e993"
+      },
+      "outlier_quantiles": {},
+      "store": {
+        "file_count": 747,
+        "total_bytes": 21369642,
+        "sha256": "06d36847d32c1ed5951f86a2d6e9aba10c93729b2c6d9777a41a0ab29bf43299"
+      }
+    }
+  }
+}

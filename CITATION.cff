@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  This repository redistributes published third-party datasets as demonstration
+  material. If you use one of these datasets in your work, cite where it came
+  from: each Cellucid-ready AnnData store anndata/<id>.zarr names its study in
+  uns['cellucid'] under `source` and `citation`, with its name, its URL and the
+  citation to use; the two 10x Genomics files anndata/*.h5 (CC BY 4.0) are
+  cited as their entries in anndata/datasets.json say. For Cellucid itself, the
+  viewer that reads these datasets, cite the reference under
+  preferred-citation.
+type: dataset
+title: "Cellucid demo datasets: public atlases as Cellucid-ready AnnData for the Cellucid viewer"
+# No `version:` field, by design. This catalog carries no released versions: a
+# store is republished whenever its pinned build or the writer that wrote it
+# changes, and the build record that produced it is sources/<id>.json. The
+# versioned companions are the Python (theislab/cellucid-python) and R
+# (theislab/cellucid-r) packages, whose CITATION.cff files do carry `version:`.
+#
+# No `license:` field either, and for the reason `LICENSE` sets out at length:
+# this repository has no single one. Its own material is BSD-3-Clause, the
+# stores under anndata/ stay under the terms of the studies they were derived
+# from, and the two 10x Genomics files are CC BY 4.0. A single value here would
+# have to misstate one of them.
+authors:
+  - family-names: Inecik
+    given-names: Kemal
+    email: k.inecik@gmail.com
+repository-code: "https://github.com/theislab/cellucid-datasets"
+url: "https://www.cellucid.com"
+# BEGIN cellucid preferred-citation
+# The single source of how Cellucid is cited. It is written only in
+# theislab/cellucid/CITATION.cff and copied verbatim into every other Cellucid
+# repository's CITATION.cff; the README citations, the documentation's
+# "Citing Cellucid" page, and the R package's inst/CITATION are generated from
+# it. Never edit a copy.
+#
+# The software is cited, with the version a person used: the web app and R fill
+# it in, so none is written here. Once the paper has a DOI it is cited instead:
+#   1. `type: article`, with its `title`, `authors`, `journal`, `doi` and `year`
+#      (and `status: preprint` while it is one), and no `url`;
+#   2. run the citation sync script, then the same with `--check`;
+#   3. commit every repository it changed.
+preferred-citation:
+  type: software
+  title: "Cellucid"
+  authors:
+    - family-names: "Inecik"
+      given-names: "Kemal"
+  url: "https://www.cellucid.com"
+# END cellucid preferred-citation

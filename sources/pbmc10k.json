@@ -1,0 +1,39 @@
+{
+  "schema_version": 4,
+  "dataset_id": "pbmc10k",
+  "builder": "scripts/fetch_source_file.py",
+  "source": {
+    "file": "pbmc_10k_v3_filtered_feature_bc_matrix.h5",
+    "url": "https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_10k_v3/pbmc_10k_v3_filtered_feature_bc_matrix.h5",
+    "size_bytes": 37491093,
+    "sha256": "ebc5dedc938830e20f8e1aafb893b0a9e0bf88584f3ef2d00b232dd277a188af",
+    "description": "The filtered feature-barcode matrix of 10x Genomics' public dataset \"10k PBMCs from a Healthy Donor (v3 chemistry)\", written by Cell Ranger 3.0.0: the raw counts of every cell Cell Ranger called, with no embedding, no clustering and no cell metadata.",
+    "redistribution": "Redistributable under CC BY 4.0 with its attribution. The file is published byte for byte as 10x Genomics serves it, at published_file.path.",
+    "upstream_url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+  },
+  "citation": {
+    "text": "10k PBMCs from a Healthy Donor (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.0.0. 10x Genomics. 2018.",
+    "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "10x Genomics, licensed under CC BY 4.0. Unmodified."
+  },
+  "input_contract": {
+    "format": "tenx-h5",
+    "cell_ranger_version": "3.0.0",
+    "chemistry": "Single Cell 3' v3",
+    "genome": "GRCh38",
+    "n_cells": 11769,
+    "n_genes": 33538,
+    "nnz": 24825783,
+    "feature_types": {
+      "Gene Expression": 33538
+    }
+  },
+  "published_file": {
+    "path": "anndata/pbmc10k_v3_filtered_feature_bc_matrix.h5",
+    "name": "10k PBMCs, healthy donor (10x Genomics)"
+  }
+}

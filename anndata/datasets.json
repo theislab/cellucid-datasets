@@ -1,0 +1,195 @@
+{
+  "schema": 2,
+  "datasets": [
+    {
+      "id": "kang",
+      "name": "Blood with and without interferon (Kang)",
+      "path": "kang.zarr/",
+      "version": "a44ce64eb95df46d9bdeaf069303722c09f72cf30c56983934a384b40b4615b6",
+      "cells": 24673,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "kang.cellucid-session",
+        "bytes": 6316,
+        "sha256": "e19948acfb918ec9309254baef366a9d3844ffbd0b1f7a1aa368066add0be9b2"
+      }
+    },
+    {
+      "id": "suo",
+      "name": "Developing human immune system (Suo)",
+      "path": "suo.zarr/",
+      "version": "fce0be751eff454eb23f0e5b345746992b4d457a6e3b85d6060b47a37f9806c3",
+      "cells": 560646,
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "session": {
+        "path": "suo.cellucid-session",
+        "bytes": 6542,
+        "sha256": "29b4187a40c4fb5f80fe9b87ac76111a6ee1fc82cba5d341b2f2609e04a3036b"
+      }
+    },
+    {
+      "id": "pancreas",
+      "name": "Pancreatic endocrinogenesis (scVelo)",
+      "path": "pancreas.zarr/",
+      "version": "7f3eb71a12bcf94b959f5dd30ce93449de7884f7c174e9d36a8eccf3ee316c2a",
+      "cells": 3696,
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "session": {
+        "path": "pancreas.cellucid-session",
+        "bytes": 6790,
+        "sha256": "7b6307eafe8319ae020ea8ed6f726db8f8889e9c509da352e45778619f0d0e89"
+      }
+    },
+    {
+      "id": "maynard",
+      "name": "Human prefrontal cortex section (Maynard)",
+      "path": "maynard.zarr/",
+      "version": "395b5c9d2ce2249f60136aefb5894b0605debfcb4f4a6541fc0ab092600332fd",
+      "cells": 3639,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "maynard.cellucid-session",
+        "bytes": 6323,
+        "sha256": "606bdb683de859daac812baa85743a8ed39825efcd5a1a470686e85d782b4b18"
+      }
+    },
+    {
+      "id": "papalexi",
+      "name": "CRISPR screen with protein (Papalexi)",
+      "path": "papalexi.zarr/",
+      "version": "f00d6d7087a2990614edc2aeeb7ea1c01f1dc666bdd95dbd819a8cf9a1cb2b46",
+      "cells": 20729,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "papalexi.cellucid-session",
+        "bytes": 6333,
+        "sha256": "1eccc3098d8565dc5daa6c24e3ff92d995902ac7dffb9d8700d81c084ac87519"
+      }
+    },
+    {
+      "id": "wu",
+      "name": "Kidney cancer T cells and clones (Wu)",
+      "path": "wu.zarr/",
+      "version": "06d36847d32c1ed5951f86a2d6e9aba10c93729b2c6d9777a41a0ab29bf43299",
+      "cells": 19967,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "wu.cellucid-session",
+        "bytes": 6398,
+        "sha256": "fd84bde455015e86a380c979ae9dc5225c23d82849056aaaf22e8ddb2836d0b6"
+      }
+    },
+    {
+      "id": "pbmc10k",
+      "name": "10k PBMCs, healthy donor (10x Genomics)",
+      "path": "pbmc10k_v3_filtered_feature_bc_matrix.h5",
+      "cells": 11769,
+      "dimensions": [],
+      "citation": {
+        "text": "10k PBMCs from a Healthy Donor (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.0.0. 10x Genomics. 2018.",
+        "url": "https://www.10xgenomics.com/datasets/10-k-pbm-cs-from-a-healthy-donor-v-3-chemistry-3-standard-3-0-0"
+      },
+      "license": "CC-BY-4.0",
+      "session": {
+        "path": "pbmc10k.cellucid-session",
+        "bytes": 6178,
+        "sha256": "2a49b955e977571fa67705e17a170c2b7e34f7f7f509a29c9688d6c5ad168aa9"
+      }
+    },
+    {
+      "id": "pbmc10k-umap",
+      "name": "10k PBMCs with a UMAP and Leiden clusters (10x Genomics)",
+      "path": "pbmc10k-umap.zarr/",
+      "version": "4c24bf1e7e86dd6ffaadb34851ad61fe270d2d974d0e17f8892dc9fea73f9a3e",
+      "cells": 11769,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "pbmc10k-umap.cellucid-session",
+        "bytes": 6396,
+        "sha256": "3b0076f8e7784e45d8611a5b8c2fb20b184e9bf6e49635b9d6c6f7d2c361e0f3"
+      }
+    },
+    {
+      "id": "pbmc5k-protein",
+      "name": "5k PBMCs with surface proteins (10x Genomics)",
+      "path": "pbmc5k_protein_v3_filtered_feature_bc_matrix.h5",
+      "cells": 5247,
+      "dimensions": [],
+      "citation": {
+        "text": "5k Peripheral Blood Mononuclear Cells (PBMCs) from a Healthy Donor with Cell Surface Proteins (v3 chemistry), Single Cell Gene Expression Dataset by Cell Ranger 3.1.0. 10x Genomics. 2019.",
+        "url": "https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-v-3-chemistry-3-1-standard-3-1-0"
+      },
+      "license": "CC-BY-4.0",
+      "session": {
+        "path": "pbmc5k-protein.cellucid-session",
+        "bytes": 6246,
+        "sha256": "12082972877e2cc341094c03bc67a83389729aad984c1600c06f2b3579448203"
+      }
+    },
+    {
+      "id": "garcia",
+      "name": "Developing human gonad (Garcia)",
+      "path": "garcia.zarr/",
+      "version": "900ea13e3b9d6d2a62c6c498e8adf5b4b75bab97da26908ce9d56265f978d0af",
+      "cells": 219731,
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "session": {
+        "path": "garcia.cellucid-session",
+        "bytes": 6572,
+        "sha256": "d8afa45cbd9eac1558b1cd3dac8233a60164dcd71e2800f432fd990a9fbcbb47"
+      }
+    },
+    {
+      "id": "he",
+      "name": "Developing human lung (He)",
+      "path": "he.zarr/",
+      "version": "b0a76538582d248fe1623c5e3dbb48203f51f231da6c030fc56760e29f725b80",
+      "cells": 71650,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "he.cellucid-session",
+        "bytes": 6400,
+        "sha256": "8b6e0e369753ad8d17904729f22e7954307f6d835861b9aa198970ca21509432"
+      }
+    },
+    {
+      "id": "kanemaru",
+      "name": "Developing human heart (Kanemaru)",
+      "path": "kanemaru.zarr/",
+      "version": "074e3260cf861bbea6b3d8f8f1e2a8dd58c7e593e7e9116030b276ba86d5ddb9",
+      "cells": 131636,
+      "dimensions": [
+        2
+      ],
+      "session": {
+        "path": "kanemaru.cellucid-session",
+        "bytes": 6427,
+        "sha256": "3d2fdfd18727118cd188f7307718496e65dea4f9262b6fda50193e39e5261cb4"
+      }
+    }
+  ]
+}

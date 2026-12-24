@@ -1,0 +1,169 @@
+{
+  "schema_version": 4,
+  "dataset_id": "maynard",
+  "builder": "scripts/build_study.py",
+  "source": {
+    "files": [
+      {
+        "file": "151673_filtered_feature_bc_matrix.h5",
+        "url": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151673_filtered_feature_bc_matrix.h5",
+        "size_bytes": 12887164,
+        "sha256": "216e8010e1c313925afa0f174207da7c8947497c960e81b07edbd16176460413",
+        "description": "Space Ranger's filtered counts of the section, from the address the repository's README names."
+      },
+      {
+        "file": "tissue_hires_image.png",
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/tissue_hires_image.png",
+        "size_bytes": 6148725,
+        "sha256": "547a0ef24c417934b117adeeaa373bc5480113b8c616c17d9f5bf8b4e8e563b0",
+        "description": "The picture of the stained section, 2,000 by 2,000 pixels."
+      },
+      {
+        "file": "tissue_positions_list.txt",
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/tissue_positions_list.txt",
+        "size_bytes": 186583,
+        "sha256": "c1ce0eafc855982bb2a9773f147ce6c5aef68dfd06600caa8a7e7a0e6f7cc5e8",
+        "description": "Each spot's place on the full picture."
+      },
+      {
+        "file": "scalefactors_json.json",
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/151673/scalefactors_json.json",
+        "size_bytes": 162,
+        "sha256": "91c4beb9ca8145855a6a6df0a00eda6541931fc12d82d09cf8f01c9c15179dbc",
+        "description": "Space Ranger's scale factors: from the full picture to the published one, and a spot's size."
+      },
+      {
+        "file": "barcode_level_layer_map.tsv",
+        "url": "https://raw.githubusercontent.com/LieberInstitute/HumanPilot/044446d6bd8fc154aa74f7be62ec67effb1ec376/10X/barcode_level_layer_map.tsv",
+        "size_bytes": 1372541,
+        "sha256": "b5d81f0e61810bb74d8a02495eda8f84e0eb9335211dcdd03513d747036e5ca9",
+        "description": "The layer the authors gave each spot of every section."
+      }
+    ],
+    "description": "Section 151673 of the study's twelve Visium sections of human dorsolateral prefrontal cortex, from the study's repository LieberInstitute/HumanPilot.",
+    "redistribution": "The repository is published under the Artistic License 2.0; the counts' file states no terms. The sample cites the paper, names the repository and the section, and says what was taken and changed.",
+    "upstream_accession": "LieberInstitute/HumanPilot, section 151673",
+    "upstream_url": "https://github.com/LieberInstitute/HumanPilot"
+  },
+  "citation": {
+    "text": "Maynard KR, Collado-Torres L, Weber LM, et al. Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex. Nature Neuroscience. 2021;24(3):425–436. doi:10.1038/s41593-020-00787-0.",
+    "url": "https://doi.org/10.1038/s41593-020-00787-0"
+  },
+  "license": {
+    "spdx": "Artistic-2.0",
+    "url": "https://github.com/LieberInstitute/HumanPilot/blob/master/LICENSE",
+    "attribution": "Section 151673 of LieberInstitute/HumanPilot (Maynard et al. 2021). Counts, places, layers and picture unmodified; genes renamed, and those without a count left out."
+  },
+  "ownership": {
+    "source_owned": [
+      "raw integer counts X of every spot under the tissue",
+      "the spots' places obsm['spatial'], in pixels of the full picture",
+      "obs['layer'], the authors' layers (28 spots have none)",
+      "the picture of the section and its scale factors, uns['spatial']['151673']"
+    ],
+    "derived": [
+      "the layers' words: L1 to L6 and WM spelled Layer 1 to Layer 6 and White matter",
+      "the picture without its opacity channel, which is whole everywhere",
+      "each cell's total_counts and n_genes over every gene of the source",
+      "the genes counted in at least one of the spots",
+      "gene names from the two releases sources/gene-symbols.json records (HGNC's approved symbols, then Ensembl release 109's names), the var index; a gene with no symbol under its accession, and the source's accession is kept as var['ensembl_gene_id']"
+    ]
+  },
+  "input_contract": {
+    "format": "tenx-h5",
+    "n_cells": 3639,
+    "n_genes": 33538,
+    "nnz": 8021506,
+    "X_canonical_csr_sha256": "e3495f536ea617b01d59987a08f2792c6ab2db147978a861e8cb1bfcd841e8f0",
+    "genes_json_sha256": "2e2a44ac9a6e4d46cb53bd5ecabf56636fe94ff2d5e0a20b38de80fa953a659a",
+    "obs_names_json_sha256": "191897d35542d327744e54690d5e5ddb3ae06c232c7fc538c4a3fb4161c6a936"
+  },
+  "obs_contract": {
+    "published_fields": [
+      "layer",
+      "total_counts",
+      "n_genes"
+    ],
+    "published_digests": {
+      "layer": {
+        "categories_json_sha256": "576e1cd4efb3bc76ed05005b19c46e0282553adb8307875414e9bbeabee09aba",
+        "codes_i32_sha256": "00a8d2d20e66ee031adac82a087a053487476bae57cb9e6a2fc107f878cd2770"
+      },
+      "total_counts": {
+        "f64_sha256": "f9c7226f4ae071b4c4a027995e5bd12d6bfc1c5886bc1f7c870b0ed342d51882"
+      },
+      "n_genes": {
+        "f64_sha256": "921c1064c9332aaeb6d362c05c3b43e77cd4b413c9ec464e59090f27869028c1"
+      }
+    }
+  },
+  "analysis_contract": {
+    "counted_genes": {
+      "published": 21842
+    },
+    "gene_naming": {
+      "census": {
+        "passed_through": 0,
+        "named_by_hgnc": 19191,
+        "named_by_ensembl": 69,
+        "unnamed": 2399,
+        "absent_from_both": 165,
+        "shared_symbol": 18,
+        "published": 21842
+      },
+      "published_names_json_sha256": "fef4f8ed7cdb70889edfe0cbc4aed67ad358600e23a93374281ba4306add53c2"
+    }
+  },
+  "gene_naming": {
+    "releases": "sources/gene-symbols.json",
+    "accession_name_column": "ensembl_gene_id"
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/maynard.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "maynard",
+      "name": "Human prefrontal cortex section (Maynard)",
+      "description": "One Visium section of human prefrontal cortex: 3,639 spots with their raw counts, the picture of the tissue, and the cortical layer the authors gave each spot. Taken from section 151673 of the study's repository; the counts, layers and picture are the authors', and the genes are renamed to today's symbols, those without a count left out.",
+      "citation": {
+        "text": "Maynard KR, Collado-Torres L, Weber LM, et al. Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex. Nature Neuroscience. 2021;24(3):425–436. doi:10.1038/s41593-020-00787-0.",
+        "url": "https://doi.org/10.1038/s41593-020-00787-0"
+      },
+      "source": {
+        "name": "LieberInstitute/HumanPilot, section 151673",
+        "url": "https://github.com/LieberInstitute/HumanPilot"
+      },
+      "defaults": {
+        "embedding2d": "spatial",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "field": "total_counts",
+        "over": "all genes"
+      }
+    },
+    "obsm": {
+      "spatial": {
+        "origin": "source"
+      }
+    },
+    "recorded": {
+      "expression": {
+        "shape": [
+          3639,
+          21842
+        ],
+        "nnz": 8021506,
+        "canonical_csr_sha256": "47e12d4f2197799e9e055209bdff784d2cf41fed375333b03558fb666bccf8c3"
+      },
+      "outlier_quantiles": {},
+      "store": {
+        "file_count": 479,
+        "total_bytes": 15771868,
+        "sha256": "395b5c9d2ce2249f60136aefb5894b0605debfcb4f4a6541fc0ab092600332fd"
+      }
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 4,
+  "dataset_id": "papalexi",
+  "builder": "scripts/build_study.py",
+  "source": {
+    "files": [
+      {
+        "file": "PapalexiSatija2021_eccite_RNA.h5ad",
+        "url": "https://zenodo.org/records/7041849/files/PapalexiSatija2021_eccite_RNA.h5ad",
+        "size_bytes": 147215278,
+        "sha256": "03e9602d124c261281936717d5795445805e6e704a52b0310bcde94225aa0929",
+        "description": "The cells' RNA counts, guides and replicates."
+      },
+      {
+        "file": "PapalexiSatija2021_eccite_protein.h5ad",
+        "url": "https://zenodo.org/records/7041849/files/PapalexiSatija2021_eccite_protein.h5ad",
+        "size_bytes": 1191551,
+        "sha256": "e1e293c75dfebe09301bf32093703cfd5f50c17d6fb53144d8213e52e0e4e150",
+        "description": "The antibody counts of the same cells."
+      }
+    ],
+    "description": "The pooled ECCITE-seq screen of the study (GEO GSE153056) as scPerturb publishes it, release 1.0.",
+    "redistribution": "Redistributable under CC BY 4.0 with its attribution, which the store's description gives.",
+    "upstream_accession": "10.5281/zenodo.7041849",
+    "upstream_url": "https://doi.org/10.5281/zenodo.7041849"
+  },
+  "citation": {
+    "text": "Papalexi E, Mimitou EP, Butler AW, et al. Characterizing the molecular regulation of inhibitory immune checkpoints with multimodal single-cell screens. Nature Genetics. 2021;53(3):322–331. doi:10.1038/s41588-021-00778-2.",
+    "url": "https://doi.org/10.1038/s41588-021-00778-2"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "scPerturb (Peidli et al. 2024, doi:10.1038/s41592-023-02144-y), licensed under CC BY 4.0. Counts unmodified; genes selected, and a UMAP computed from them."
+  },
+  "ownership": {
+    "source_owned": [
+      "raw integer counts of the RNA and of the four antibodies, every cell",
+      "obs['guide'], obs['replicate'] and obs['percent_mito']",
+      "the genes' names, symbols as the file gives them"
+    ],
+    "derived": [
+      "obs['target'], the gene a cell's guide is against, read from the guide's name; the non-targeting guides are control",
+      "each cell's total_counts and n_genes over every gene of the source",
+      "the published genes: the 4,000 most variable ones (Seurat flavor, on a normalized working copy), every gene the screen targets, and the genes of the four proteins",
+      "the 2D UMAP obsm['X_umap'], by Scanpy's standard workflow on the same working copy: the source holds no map"
+    ]
+  },
+  "input_contract": {
+    "format": "h5ad",
+    "n_cells": 20729,
+    "n_genes": 18649,
+    "nnz": 69529049,
+    "X_canonical_csr_sha256": "ac80e087ad107a2cee4412643dd020e451b1e73eeaf68ae4c6e4e187c9021e94",
+    "genes_json_sha256": "0758149305ec2eb2121e818fd336d94f0540079c07544e29f0d36f59a6c9865c",
+    "obs_names_json_sha256": "e2202cc099036b68b81e7f348f14c027937449622e23834330ce752b5d11ce6e",
+    "modalities": {
+      "prot": {
+        "n_genes": 4,
+        "nnz": 82909,
+        "X_canonical_csr_sha256": "194361868474335d0f50c3f516a32e7e66fe1b66e3242c2033ae589c2789e61b",
+        "genes_json_sha256": "c54a8cdd75eb3070a93cda817754d998477067a5d75e285a3515efa7717be00d"
+      }
+    }
+  },
+  "obs_contract": {
+    "published_fields": [
+      "target",
+      "guide",
+      "replicate",
+      "percent_mito",
+      "total_counts",
+      "n_genes"
+    ],
+    "published_digests": {
+      "target": {
+        "categories_json_sha256": "842c71d8ba68fb4c16800e53ca402c047a915b60b0669c66eca01388e61dee68",
+        "codes_i32_sha256": "c12051cbc9b17d8d8ef57988886ac4f053c2050c5a577fde7d8a72634a211fdb"
+      },
+      "guide": {
+        "categories_json_sha256": "c2f9c485ddc0dab5fab8f32cc3e392daa5d9c784b098dbfed65149d6dc055617",
+        "codes_i32_sha256": "790d0849c2f6f040b72353172d553ef734d849232926eddb372b3bd9750af271"
+      },
+      "replicate": {
+        "categories_json_sha256": "c57cff89aa4e85c2fe24e8d86a8f23f2b5c63ea1d00e0f98a23dfc6e3d85523e",
+        "codes_i32_sha256": "4e303c02e7d81aad3bdd24aaefaab786ffee6c5538481e354868146666060b59"
+      },
+      "percent_mito": {
+        "f64_sha256": "4403c1e6ee00313901fed4661a39823c5e4f7b7a0c027b7549b26cd825bd7a5c"
+      },
+      "total_counts": {
+        "f64_sha256": "d40214343519a2779016d9e827cd0566a259df875b295e968012a83031fe588c"
+      },
+      "n_genes": {
+        "f64_sha256": "26a4ab67f0724d702706da5ee1c5ba770f404fef2643b42cdc14bd8a75862a43"
+      }
+    }
+  },
+  "analysis_contract": {
+    "gene_selection": {
+      "n_top_genes": 4000,
+      "flavor": "seurat",
+      "required": [
+        "ATF2",
+        "BRD4",
+        "CAV1",
+        "CD274",
+        "CD86",
+        "CMTM6",
+        "CUL3",
+        "ETV7",
+        "HAVCR2",
+        "IFNGR1",
+        "IFNGR2",
+        "IRF1",
+        "IRF7",
+        "JAK2",
+        "MARCH8",
+        "MYC",
+        "NFKBIA",
+        "PDCD1LG2",
+        "POU2F2",
+        "SMAD4",
+        "SPI1",
+        "STAT1",
+        "STAT2",
+        "STAT3",
+        "STAT5A",
+        "TNFRSF14",
+        "UBE2L6"
+      ],
+      "positions_json_sha256": "d7d0cf3cdfbd8ec61c64660423ecc307c6df4b538ce58ab3fdc5610db63532e3",
+      "published": 4017
+    },
+    "normalize_total": {
+      "target_sum": 10000.0
+    },
+    "highly_variable_genes": {
+      "n_top_genes": 2000,
+      "flavor": "seurat",
+      "positions_json_sha256": "671e02d49d6950ccd4569120a8c4726206235078830212190eb4fc17c8f784e7"
+    },
+    "pca": {
+      "n_comps": 50,
+      "svd_solver": "arpack",
+      "random_state": 0,
+      "embedding": {
+        "shape": [
+          20729,
+          50
+        ],
+        "minimum": -16.979705810546875,
+        "maximum": 16.193164825439453,
+        "mean": -4.622759952610522e-09,
+        "standard_deviation": 1.506040334701538,
+        "f32_sha256": "bcdad494ba992fd38511f39f00340e2ec163c0050590f89b38be234387a637c2"
+      }
+    },
+    "neighbors": {
+      "use_rep": "X_pca",
+      "n_neighbors": 15,
+      "random_state": 0,
+      "connectivities_nnz": 470836,
+      "connectivities_canonical_csr_sha256": "fd16392bbe5357129e3fd12af26bec5f0160aefe68f94d5c456ac77acd1afc57"
+    },
+    "umap": {
+      "min_dist": 0.5,
+      "random_state": 0,
+      "embeddings": {
+        "2d": {
+          "shape": [
+            20729,
+            2
+          ],
+          "minimum": -4.2556586265563965,
+          "maximum": 12.702800750732422,
+          "mean": 4.28446626663208,
+          "standard_deviation": 3.873922109603882,
+          "f32_sha256": "fadbc30ccff277996f19ce254c8573b6d5157171ef5beb79f5541cc77a4f394b"
+        }
+      }
+    }
+  },
+  "warning_contract": [],
+  "anndata_contract": {
+    "store": "anndata/papalexi.zarr",
+    "zarr_format": 2,
+    "uns_cellucid": {
+      "schema": 1,
+      "id": "papalexi",
+      "name": "CRISPR screen with protein (Papalexi)",
+      "description": "THP-1 cells, each with a guide against one of 25 genes or a control guide, and the RNA and four surface proteins of every cell, among them PD-L1. Raw counts as scPerturb publishes them (doi:10.1038/s41592-023-02144-y, CC BY 4.0): the 4,000 most variable genes and those of the screen. The UMAP was computed for this sample; it is not the authors'.",
+      "citation": {
+        "text": "Papalexi E, Mimitou EP, Butler AW, et al. Characterizing the molecular regulation of inhibitory immune checkpoints with multimodal single-cell screens. Nature Genetics. 2021;53(3):322–331. doi:10.1038/s41588-021-00778-2.",
+        "url": "https://doi.org/10.1038/s41588-021-00778-2"
+      },
+      "source": {
+        "name": "scPerturb (GSE153056)",
+        "url": "https://doi.org/10.5281/zenodo.7041849"
+      },
+      "defaults": {
+        "embedding2d": "X_umap",
+        "centroidMinPoints": 10
+      },
+      "totalCounts": {
+        "rna": {
+          "field": "total_counts",
+          "over": "all genes"
+        },
+        "prot": {
+          "field": "prot:total_counts",
+          "over": "stored genes"
+        }
+      }
+    },
+    "obsm": {
+      "X_umap": {
+        "origin": "umap"
+      }
+    },
+    "recorded": {
+      "modalities": {
+        "rna": {
+          "expression": {
+            "shape": [
+              20729,
+              4017
+            ],
+            "nnz": 15227368,
+            "canonical_csr_sha256": "f318cbe1bda93b8746bff474432cd2211d99996cd19916d96b288f6463fe3296"
+          }
+        },
+        "prot": {
+          "expression": {
+            "shape": [
+              20729,
+              4
+            ],
+            "nnz": 82909,
+            "canonical_csr_sha256": "194361868474335d0f50c3f516a32e7e66fe1b66e3242c2033ae589c2789e61b"
+          }
+        }
+      },
+      "outlier_quantiles": {},
+      "store": {
+        "file_count": 772,
+        "total_bytes": 19279109,
+        "sha256": "f00d6d7087a2990614edc2aeeb7ea1c01f1dc666bdd95dbd819a8cf9a1cb2b46"
+      }
+    }
+  }
+}
